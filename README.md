@@ -2,9 +2,9 @@
 
 A course project that builds the 16-bit Hack computer layer by layer, starting with logic gates in HDL and ending with a falling-block game written in Jack. The repository includes the hardware designs, the software toolchain, and Jack operating-system routines.
 
-![Jack gameplay in the Nand2Tetris VM Emulator, ending at the replay prompt](assets/tetris.gif)
+![Jack gameplay alongside the VM instructions, stack, and RAM in the Nand2Tetris Web IDE](assets/tetris.gif)
 
-*Gameplay in the VM Emulator, from a falling piece to the replay prompt.*
+*The game runs in the Nand2Tetris Web IDE with the VM instructions, stack, and RAM visible. The clip ends at the replay prompt.*
 
 ## Run the game
 
