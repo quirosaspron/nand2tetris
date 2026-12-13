@@ -9,10 +9,15 @@ class Tetromino {
 	constructor Tetromino new(int px, int py, int type){
 		let wx = 10;
 		let wy = 10;
+		let grid = Array.new(16);
+		do reset(px, py, type);
+		return this;
+	}
+
+	method void reset(int px, int py, int type) {
 		let x = px;
 		let y = py;
-		let grid = Array.new(16);
-        	let tetrominoType = type;
+		let tetrominoType = type;
 		if (tetrominoType = 0){
 			let grid[0] = 0;
 			let grid[1] = 0;
@@ -141,7 +146,7 @@ class Tetromino {
 			let grid[14] = 0;
 			let grid[15] = 0;
 		}
-		return this;
+		return;
 	}
 
 	method int getX() {
@@ -159,6 +164,7 @@ class Tetromino {
 
 	// dispose Dispose the tetromino object
 	method void dispose(){
+		do grid.dispose();
 		do Memory.deAlloc(this);
 		return;
 	}
@@ -374,10 +380,8 @@ class Tetromino {
 	}
 
 	// Method to get the rotated grid in advanced to check if it is possible
-	method Array getRotatedGrid() {
-		var Array Rgrid;
+	method void writeRotatedGrid(Array rotated) {
                 var int t0, t1, t2, t3, t5, t6, t7, t11;
-		let Rgrid = Array.new(16);
                 let t0 = grid[0];
                 let t1 = grid[1];
                 let t2 = grid[2];
@@ -386,23 +390,23 @@ class Tetromino {
                 let t6 = grid[6];
                 let t7 = grid[7];
                 let t11 = grid[11];
-                let Rgrid[0] = grid[12];
-                let Rgrid[1] = grid[8];
-                let Rgrid[2] = grid[4];
-                let Rgrid[3] = t0;
-                let Rgrid[4] = grid[13];
-                let Rgrid[5] = grid[9];
-                let Rgrid[6] = t5;
-                let Rgrid[7] = t1;
-                let Rgrid[8] = grid[14];
-                let Rgrid[9] = grid[10];
-                let Rgrid[10] = t6;
-                let Rgrid[11] = t2;
-                let Rgrid[12] = grid[15];
-                let Rgrid[13] = t11;
-                let Rgrid[14] = t7;
-                let Rgrid[15] = t3;
-                return Rgrid;
+                let rotated[0] = grid[12];
+                let rotated[1] = grid[8];
+                let rotated[2] = grid[4];
+                let rotated[3] = t0;
+                let rotated[4] = grid[13];
+                let rotated[5] = grid[9];
+                let rotated[6] = t5;
+                let rotated[7] = t1;
+                let rotated[8] = grid[14];
+                let rotated[9] = grid[10];
+                let rotated[10] = t6;
+                let rotated[11] = t2;
+                let rotated[12] = grid[15];
+                let rotated[13] = t11;
+                let rotated[14] = t7;
+                let rotated[15] = t3;
+                return;
 	}
 
 	// moveDown Moves the tetromino one block down
